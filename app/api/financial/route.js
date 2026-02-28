@@ -1,0 +1,11 @@
+import { getFinancialData } from "../../../lib/api-helpers";
+
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const query = searchParams.get("query") ?? "";
+  if (!query) {
+    return Response.json({ error: "Missing query" }, { status: 400 });
+  }
+  const data = await getFinancialData(query);
+  return Response.json(data);
+}
